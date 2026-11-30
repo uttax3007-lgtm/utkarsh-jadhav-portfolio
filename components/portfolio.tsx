@@ -92,7 +92,7 @@ export default function Portfolio() {
       </section>
 
       <section className="section-block shaded-section" id="experience"><div className="section-wrap">
-        <div className="section-heading"><div><span className="section-label">03 / EXPERIENCE & CONTRIBUTIONS</span><h2>Learning by<br/><em>showing up.</em></h2></div><p className="section-aside">Student-community roles, internships, apprenticeships and technical leadership — kept as separate records and labelled as supplied.</p></div>
+        <div className="section-heading"><div><span className="section-label">03 / EXPERIENCE & CONTRIBUTIONS</span><h2>Learning by<br/><em>showing up.</em></h2></div><p className="section-aside">Student-community roles, internships, apprenticeships and technical leadership — kept as separate records and labelled as supplied. The itemized brief resolves to 24 distinct roles when the three Techfest roles are kept separate, although its checklist says 23.</p></div>
         <div className="timeline">
           {(allExperience ? experience : experience.slice(0, 7)).map((item, i) => <article className="timeline-item" key={item.organization + item.role + i}>
             <span className="timeline-marker"/><div className="timeline-card">
@@ -105,7 +105,7 @@ export default function Portfolio() {
             </div>
           </article>)}
         </div>
-        <button className="outline-button" onClick={() => setAllExperience(!allExperience)}>{allExperience ? "Show fewer entries" : "Show all 23 experience records"} <ChevronDown className={allExperience ? "rotate" : ""} size={16}/></button>
+        <button className="outline-button" onClick={() => setAllExperience(!allExperience)}>{allExperience ? "Show fewer entries" : "Show all experience records"} <ChevronDown className={allExperience ? "rotate" : ""} size={16}/></button>
       </div></section>
 
       <section className="section-wrap section-block" id="projects">
