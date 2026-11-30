@@ -86,8 +86,8 @@ export default function Portfolio() {
               <a className="text-link" href="#experience">View experience <ArrowDown size={15}/></a>
             </div>
           </motion.div>
-          <div className="portrait-frame" role="img" aria-label="Utkarsh Jadhav profile photograph placeholder">
-            <div className="portrait-placeholder"><span className="portrait-monogram">UJ</span><span>APPROVED PROFILE PHOTO</span><small>Place the original photo at<br/><code>public/images/utkarsh-profile.webp</code></small></div>
+          <div className="portrait-frame">
+            <img className="portrait-image" src="/images/utkarsh-profile.webp" alt="Utkarsh Jadhav seated at a desk in a professional setting" width="520" height="700" fetchPriority="high"/>
             <div className="portrait-caption"><span>UTKARSH JADHAV</span><span>PUNE, INDIA</span></div>
           </div>
         </div>
