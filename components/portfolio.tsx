@@ -18,6 +18,17 @@ const navItems = [
   ["Contact", "contact"]
 ];
 const categories = ["All", "Full-Stack Development", "Artificial Intelligence", "Cybersecurity", "Software Development", "Education Technology", "Digital Electronics", "Social Impact"];
+const certificateCategories = ["All", "Technology", "AI", "Cybersecurity", "Data", "Management", "Diplomacy", "Conferences"];
+function certificateCategory(name: string) {
+  const value = name.toLowerCase();
+  if (value.includes("cyber") || value.includes("ethical hacking")) return "Cybersecurity";
+  if (value.includes("gemini") || value.includes("generative ai")) return "AI";
+  if (value.includes("data analysis")) return "Data";
+  if (value.includes("diplomacy") || value.includes("foreign policy")) return "Diplomacy";
+  if (value.includes("management") || value.includes("transformation")) return "Management";
+  if (value.includes("conference") || value.includes("sih") || value.includes("vibethon")) return "Conferences";
+  return "Technology";
+}
 
 export default function Portfolio() {
   const [dark, setDark] = useState(false);
@@ -27,14 +38,14 @@ export default function Portfolio() {
   const [expandedProject, setExpandedProject] = useState<string | null>(null);
   const [showAllSkills, setShowAllSkills] = useState(false);
   const [query, setQuery] = useState("");
-  const [showAllCerts, setShowAllCerts] = useState(false);
+  const [certificateFilter, setCertificateFilter] = useState("All");
   const closeMenu = () => setMenuOpen(false);
   const visibleProjects = useMemo(() => projects.filter(p => {
     const matchesCategory = category === "All" || p.category === category || (category === "Full-Stack Development" && p.technologies?.includes("Full-Stack Development"));
     const text = [p.name, p.description || "", p.category, ...(p.technologies || [])].join(" ").toLowerCase();
     return matchesCategory && text.includes(query.toLowerCase());
   }), [category, query]);
-  const visibleSkills = showAllSkills ? skillGroups : skillGroups.slice(0, 6);
+  const visibleSkills = showAllSkills ? skillGroups : skillGroups.slice(0, 6);\n  const visibleCertifications = certifications.filter(c => certificateFilter === "All" || certificateCategory(c.name) === certificateFilter);
 
   function submitContact(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -136,8 +147,8 @@ export default function Portfolio() {
 
       <section className="shaded-section" id="certifications"><div className="section-wrap section-block">
         <div className="section-heading"><div><span className="section-label">07 / CERTIFICATIONS & LEARNING</span><h2>Always in<br/><em>learning mode.</em></h2></div><p className="section-aside">Twenty supplied certification, workshop and conference records. Original certificate image assets were not present in the repository, so entries remain text-based.</p></div>
-        <div className="certificate-grid">{(showAllCerts?certifications:certifications.slice(0,8)).map((c,i)=><article className="certificate-card" key={c.name}><span className="skill-index">{String(i+1).padStart(2,"0")}</span><h3>{c.name}</h3><p>{c.issuer}</p><span className="meta-line">{c.date}</span></article>)}</div>
-        <button className="outline-button" onClick={()=>setShowAllCerts(!showAllCerts)}>{showAllCerts?"Show fewer":"Show all 20 records"} <ChevronDown className={showAllCerts?"rotate":""} size={16}/></button>
+        <div className="filter-row certificate-filters">{certificateCategories.map(c=><button key={c} className={certificateFilter===c?"filter-chip active":"filter-chip"} onClick={()=>setCertificateFilter(c)}>{c}</button>)}</div>
+        <div className="certificate-grid">{visibleCertifications.map((c,i)=><article className="certificate-card" key={c.name}><span className="skill-index">{String(i+1).padStart(2,"0")} / {certificateCategory(c.name).toUpperCase()}</span><h3>{c.name}</h3><p>{c.issuer}</p><span className="meta-line">{c.date}</span></article>)}</div>
       </div></section>
 
       <section className="section-wrap section-block compact-block" id="languages"><div className="section-heading"><div><span className="section-label">08 / LANGUAGES</span><h2>Languages I<br/><em>communicate in.</em></h2></div></div><div className="language-grid">{languages.map(([name,level])=><div className="language-card" key={name}><h3>{name}</h3><p>{level}</p></div>)}</div></section>
