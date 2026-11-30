@@ -45,7 +45,8 @@ export default function Portfolio() {
     const text = [p.name, p.description || "", p.category, ...(p.technologies || [])].join(" ").toLowerCase();
     return matchesCategory && text.includes(query.toLowerCase());
   }), [category, query]);
-  const visibleSkills = showAllSkills ? skillGroups : skillGroups.slice(0, 6);\n  const visibleCertifications = certifications.filter(c => certificateFilter === "All" || certificateCategory(c.name) === certificateFilter);
+  const visibleSkills = showAllSkills ? skillGroups : skillGroups.slice(0, 6);
+  const visibleCertifications = certifications.filter(c => certificateFilter === "All" || certificateCategory(c.name) === certificateFilter);
 
   function submitContact(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
