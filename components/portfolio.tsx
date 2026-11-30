@@ -87,7 +87,7 @@ export default function Portfolio() {
             </div>
           </motion.div>
           <div className="portrait-frame">
-            <img className="portrait-image" src="/images/utkarsh-profile.webp" alt="Utkarsh Jadhav seated at a desk in a professional setting" width="520" height="700" fetchPriority="high"/>
+            <img className="portrait-image" src="/images/portfolio%20photo(1).webp" alt="Utkarsh Jadhav seated at a desk in a professional setting" width="520" height="700" fetchPriority="high"/>
             <div className="portrait-caption"><span>UTKARSH JADHAV</span><span>PUNE, INDIA</span></div>
           </div>
         </div>
